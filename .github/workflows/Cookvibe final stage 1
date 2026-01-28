@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>CookVibe • Stage 1 Demo</title>
+<style>
+:root{
+  --bg:#0b0f0e;
+  --card:#121816;
+  --text:#f1f5f4;
+  --muted:#9fb0aa;
+  --green:#1fbf7a;
+  --gold:#d9b75f;
+  --line:#24322d;
+  --ok:#35d07f;
+  --bad:#ff5a5f;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial;
+  background:
+    radial-gradient(800px 500px at 10% 0%, rgba(31,191,122,.18), transparent 60%),
+    radial-gradient(700px 400px at 90% 0%, rgba(217,183,95,.16), transparent 60%),
+    var(--bg);
+  color:var(--text);
+}
+.wrap{max-width:980px;margin:auto;padding:20px}
+.hidden{display:none !important}
+.card{
+  background:rgba(18,24,22,.95);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:16px;
+  margin-bottom:14px;
+}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.small{font-size:12px;color:var(--muted);line-height:1.45}
+.ok{color:var(--ok);font-weight:800}
+.bad{color:var(--bad);font-weight:800}
+button{
+  border:0;border-radius:12px;
+  padding:10px 14px;
+  font-weight:900;
+  cursor:pointer;
+  background:linear-gradient(135deg,var(--green),var(--gold));
+  color:#0b0f0e;
+  box-shadow: 0 10px 22px rgba(0,0,0,.28);
+}
+button.secondary{
+  background:#0f1412;
+  color:var(--text);
+  border:1px solid var(--line);
+  box-shadow:none;
+  font-weight:800;
+}
+input,textarea{
+  width:100%;
+  background:#0f1412;
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px;
+}
+textarea{min-height:100px}
+video{width:100%;border-radius:10px;background:#000;margin-top:10px}
+.badge{
+  padding:6px 10px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:900;
+  border:1px solid var(--line);
+  background:#0f1412;
+}
+.badge.gold{
+  background:rgba(217,183,95,.15);
+  border-color:rgba(217,183,95,.5);
+}
+.divider{height:1px;background:var(--line);margin:14px 0}
+header.card{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px)}
+.logoWrap{display:flex;align-items:center;gap:12px}
+.logo{
+  width:44px;height:44px;border-radius:12px;
+  background:linear-gradient(135deg,var(--green),var(--gold));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:1000;color:#0b0f0e;font-size:18px;
+  letter-spacing:.5px;
+}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+@media(max-width:880px){.grid{grid-template-columns:1fr}}
+.toast{
+  margin-top:10px; padding:10px 12px; border-radius:12px;
+  border:1px solid var(--line); background:#0f1412;
+}
+.kv{
+  display:flex;gap:10px;flex-wrap:wrap;margin-top:8px
+}
+.kv .badge{display:inline-flex;align-items:center;gap:8px}
+hr{border:0;height:1px;background:var(--line);margin:12px 0}
+a{color:var(--gold);text-decoration:none}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<header class="card row" style="justify-content:space-between">
+  <div class="logoWrap">
+    <div class="logo" aria-label="CookVibe logo">CV</div>
+    <div>
+      <div style="font-weight:1000;font-size:16px;letter-spacing:.2px">CookVibe</div>
+      <div class="small">Creator-first cooking platform • Stage 1 Demo</div>
+    </div>
+  </div>
+  <div class="row">
+    <span id="rolePill" class="badge">Not logged in</span>
+    <span class="badge gold">EARLY ACCESS</span>
+  </div>
+</header>
+
+<!-- Demo Notice (auto-hides after upload) -->
+<div id="demoNotice" class="card">
+  <strong>⚠ Demo Notice</strong>
+  <p class="small" style="margin:8px 0 0 0">
+    Video previews play immediately after upload. Permanent cloud playback, subscriptions, and payouts arrive in Stage 2.
+  </p>
+</div>
+
+<div class="grid">
+
+  <!-- LEFT -->
+  <div>
+
+    <div class="card">
+      <h3 style="margin:0 0 10px 0">Access</h3>
+      <p class="small" style="margin:0 0 10px 0">Enter an access code to view the demo.</p>
+
+      <div class="row">
+        <input id="accessCode" placeholder="USERBETA / CREATORBETA / FOUNDING20">
+        <button onclick="login()">Enter</button>
+        <button class="secondary" onclick="logout()">Reset</button>
+      </div>
+
+      <div id="loginMsg" class="toast small hidden"></div>
+
+      <div class="kv">
+        <span id="userBadge" class="badge hidden">👤 User Access</span>
+        <span id="creatorBadge" class="badge hidden">🎬 Creator Access</span>
+        <span id="foundingBadge" class="badge gold hidden">⭐ Founding Creator</span>
+      </div>
+
+      <div id="foundingExplainer" class="toast small hidden">
+        <div><strong>Founding Creator Benefit:</strong> Lifetime free creator subscription once CookVibe officially launches.</div>
+        <div class="small" style="margin-top:6px">Demo note: this recognition will be enforced when accounts/subscriptions go live.</div>
+      </div>
+    </div>
+
+    <!-- CREATOR AREA -->
+    <div id="creatorArea" class="hidden">
+
+      <div class="card">
+        <h3 style="margin:0 0 8px 0">Creator Profile Preview</h3>
+        <p class="small" style="margin:0">This is how your CookVibe profile will appear in Stage 2.</p>
+
+        <hr>
+
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <div style="font-weight:1000">Creator Name (demo)</div>
+            <div class="small">Intro video • Cooking videos • Recipe Rolodex</div>
+          </div>
+          <button class="secondary" type="button" onclick="toast('Profile preview only (demo).')">Follow (demo)</button>
+        </div>
+
+        <div id="profileIntroSlot" class="toast small" style="margin-top:10px">
+          Intro video slot: <span class="bad">none yet</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 8px 0">Intro Video Upload</h3>
+        <p id="introStatus" class="small" style="margin:0 0 10px 0">No intro video saved yet.</p>
+
+        <input type="file" id="introFile" accept="video/*">
+        <div class="row" style="margin-top:10px">
+          <button onclick="saveIntro()">Save Intro Video</button>
+        </div>
+
+        <p id="introUploadStatus" class="small hidden" style="margin-top:10px"></p>
+
+        <video id="introPreview" class="hidden" controls></video>
+
+        <!-- NEW UX IMPROVEMENT #3: DEMO NOTE AUTO-HIDES UNTIL UPLOAD -->
+        <p id="demoNote" class="small hidden" style="opacity:.78;margin-top:8px">
+          Demo note: playback works immediately after upload. Permanent playback will be added in Stage 2 when videos are stored in the cloud.
+        </p>
+
+        <!-- NEW UX IMPROVEMENT #1: TIMESTAMP -->
+        <p id="introMeta" class="small hidden" style="opacity:.88;margin-top:6px"></p>
+
+        <!-- NEW UX IMPROVEMENT #2: REPLACE BUTTON -->
+        <div id="introActions" class="row hidden" style="margin-top:8px">
+          <button class="secondary" type="button" onclick="replaceIntro()">Replace Intro Video</button>
+        </div>
+
+        <p class="small" style="opacity:.78;margin-top:10px">
+          Supported: MP4/MOV/WebM • Recommended under 60 seconds • Max size: <strong>50MB</strong>
+        </p>
+
+        <div id="introProof" class="hidden toast small">
+          <strong>Intro Video Saved</strong><br>
+          <span id="introProofName"></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 8px 0">Creator Suggestions (Creators Only)</h3>
+        <p class="small" style="margin:0 0 10px 0">Hidden from users. Share ideas that help creators grow.</p>
+        <textarea id="suggestionText" placeholder="Your suggestion..."></textarea>
+        <div class="row" style="margin-top:10px">
+          <button onclick="sendSuggestion()">Submit Suggestion</button>
+        </div>
+        <div id="suggestionMsg" class="toast small hidden"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 8px 0">Bug Report (Creators Only)</h3>
+        <p class="small" style="margin:0 0 10px 0">Helps us fix issues fast. (Demo stores reports on this device only.)</p>
+        <textarea id="bugText" placeholder="What were you trying to do? What happened? Device/browser?"></textarea>
+        <div class="row" style="margin-top:10px">
+          <button onclick="reportBug()">Report Bug</button>
+          <button class="secondary" type="button" onclick="copyBugTemplate()">Copy Template</button>
+        </div>
+        <div id="bugMsg" class="toast small hidden"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div>
+
+    <div class="card">
+      <h3 style="margin:0 0 8px 0">Feedback</h3>
+      <p class="small" style="margin:0 0 10px 0">Be direct—what works, what’s confusing, what’s missing?</p>
+      <textarea id="feedbackText" placeholder="Type feedback here..."></textarea>
+      <div class="row" style="margin-top:10px">
+        <button onclick="sendFeedback()">Send Feedback</button>
+      </div>
+      <div id="feedbackMsg" class="toast small hidden"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 8px 0">Roadmap</h3>
+      <ul class="small" style="margin:0 0 0 18px; padding:0">
+        <li><strong>Stage 1:</strong> Demo testing (current)</li>
+        <li><strong>Stage 2:</strong> Persistent uploads, creator pages, moderation</li>
+        <li><strong>Stage 3:</strong> Subscriptions, payouts, live streaming</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0
